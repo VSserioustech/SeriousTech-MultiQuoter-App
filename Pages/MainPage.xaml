@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SeriousTech.MultiQuoter.App.Pages.MainPage"
+             BackgroundColor="#05080d"
+             NavigationPage.HasNavigationBar="False"
+             Shell.NavBarIsVisible="False">
+    <Grid>
+        <WebView x:Name="PortalWebView"
+                 Navigating="PortalWebView_Navigating"
+                 Navigated="PortalWebView_Navigated" />
+
+        <Grid x:Name="LoadingOverlay"
+              BackgroundColor="#05080d"
+              IsVisible="True">
+            <VerticalStackLayout HorizontalOptions="Center"
+                                 VerticalOptions="Center"
+                                 Spacing="22"
+                                 Padding="28">
+                <Image Source="normalbrain.png"
+                       Aspect="AspectFit"
+                       WidthRequest="300"
+                       MaximumWidthRequest="420"
+                       SemanticProperties.Description="SeriousTech" />
+                <ActivityIndicator IsRunning="True"
+                                   Color="#ff7a00"
+                                   WidthRequest="36"
+                                   HeightRequest="36" />
+                <Label x:Name="StatusLabel"
+                       Text="Cargando portal..."
+                       FontSize="14"
+                       TextColor="#d8e2ef"
+                       HorizontalTextAlignment="Center"
+                       IsVisible="False" />
+                <Button x:Name="RetryButton"
+                        Text="Reintentar"
+                        Clicked="RetryButton_Clicked"
+                        BackgroundColor="#ff7a00"
+                        TextColor="#111318"
+                        FontAttributes="Bold"
+                        CornerRadius="8"
+                        Padding="18,10"
+                        IsVisible="False" />
+            </VerticalStackLayout>
+        </Grid>
+    </Grid>
+</ContentPage>
